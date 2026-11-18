@@ -1,14 +1,14 @@
 # CaseFlow — Full-Stack Learning Progress
 
-> **Last reviewed:** 2026-11-11 · **Current focus:** Day 1, controller walkthrough and BE-101
+> **Last reviewed:** 2026-11-17 · **Current focus:** Day 1, remaining middleware/request/debugging lessons; BE-101 merged
 
 ## Progress dashboard
 
 | Metric | Completed | Progress |
 |---|---:|---:|
-| **All lessons** | **2 / 42** | **4.8%** |
-| **Day 1 lessons** | **2 / 6** | **33.3%** |
-| **Practical tickets** | **0 / 7** | **0%** |
+| **All lessons** | **3 / 42** | **7.1%** |
+| **Day 1 lessons** | **3 / 6** | **50.0%** |
+| **Practical tickets** | **1 / 7** | **14.3%** |
 | **Days fully completed** | **0 / 7** | **0%** |
 
 **Status key:** ✅ Complete · 🔄 In progress · ⬜ Not started. A lesson is marked complete only after its main explanation and expected exercise/practical check are finished. Concept introductions alone do not count as full completion.
@@ -17,7 +17,7 @@
 
 | Day | Focus | Lessons complete | Percentage | Status |
 |---|---|---:|---:|---|
-| Day 1 | Backend architecture | 2/6 | 33.3% | 🔄 In progress |
+| Day 1 | Backend architecture | 3/6 | 50.0% | 🔄 In progress |
 | Day 2 | Node.js and REST API development | 0/6 | 0% | ⬜ Not started |
 | Day 3 | PostgreSQL and SQL | 0/6 | 0% | ⬜ Not started |
 | Day 4 | Logging and debugging | 0/6 | 0% | ⬜ Not started |
@@ -34,18 +34,18 @@
 - [ ] Complete route-parameter exercise and inspect `caseController.js`
 - [ ] Follow controller → service → repository for GET case 105
 - [ ] Inspect request and response in browser or Postman
-- [ ] Reproduce BE-101: approval succeeds for unassigned case 106
-- [ ] Fix validation in service and return HTTP 409
-- [ ] Verify assigned case approval still succeeds
+- [x] Reproduce BE-101: approval succeeds for unassigned case 106
+- [x] Fix validation in service and return HTTP 409
+- [x] Verify assigned case approval still succeeds
 - [ ] Mark Day 1 lessons complete after remaining middleware/debugging exercises
 
-**Next teaching step:** Review the answer for `GET /api/cases/105/history` (`req.params.id`) and walk through `backend/src/controllers/caseController.js`.
+**Next teaching step:** Walk through Express middleware and the request lifecycle (L4), then `req.params`, `req.body`, `res`, `next` (L5) and VS Code debugging (L6). Start the next code ticket only after creating a feature branch and reviewing planned changes.
 
 ## Day 1 — Backend architecture
 
 - [x] **L1:** Vue → Node request flow — Complete; Understand frontend Axios → Express → database → response
 - [x] **L2:** Controller → Service → Repository — Complete; Explain responsibility of each layer
-- [ ] **L3:** Modify an existing PATCH API — In progress; BE-101 validation explained; must implement and verify in running app
+- [x] **L3:** Modify an existing PATCH API — Completed; BE-101 implemented, manual 200/400/404/409 scenarios and database non-change verified (user-reported), PR #1 reviewed and merged
 - [ ] **L4:** Express middleware and request lifecycle — In progress; server.js and caseRoutes.js introduced; controller and middleware walkthrough remain
 - [ ] **L5:** req.params, req.query, req.body, res, next — Not started; Route parameter example introduced, but detailed walkthrough remains
 - [ ] **L6:** Run app, trace API and debug in VS Code — Not started; User reports app running; endpoints and debugging not yet independently verified
@@ -108,7 +108,7 @@
 
 | Ticket | Task | State |
 |---|---|---|
-| BE-101 | Prevent approval of unassigned cases | 🔄 Started; code fix pending |
+| BE-101 | Prevent approval of unassigned cases | ✅ Completed; PR #1 merged, manual tests passed, npm audit reported 0 vulnerabilities |
 | BE-102 | Filtering, pagination and validation | ⬜ Not started |
 | DB-103 | Fix assignment and write JOIN queries | ⬜ Not started |
 | BUG-104 | Debug incorrect success notification | ⬜ Not started |
@@ -119,6 +119,8 @@
 ## Session notes
 
 - **2026-11-11:** Installed and verified development tools (user-confirmed). Starter application uploaded to GitHub; user reports opening/running it locally. Concepts covered: HTTP routing, `server.js`, `caseRoutes.js`, basic URL parameters, controller/service/repository responsibilities. API behavior and actual BE-101 fix still to verify.
+
+- **2026-11-17:** Confirmed BE-101 PR #1 merged into main (merge commit `ec58917` on Nov 14). Verified service validation in main and improved 409 message. User reported confirming 200/400/404/409 and unchanged DB state on rejection, plus zero vulnerabilities in backend and frontend npm audits. Manual GitHub diff review did not show obvious secrets; this was not a complete automated historical scan. L3 and BE-101 marked complete. Next: remaining Day 1 lessons L4–L6.
 
 ## Updating progress
 
