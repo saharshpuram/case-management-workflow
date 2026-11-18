@@ -1,13 +1,13 @@
 # CaseFlow — Full-Stack Learning Progress
 
-> **Last reviewed:** 2026-11-17 · **Current focus:** Day 1, remaining middleware/request/debugging lessons; BE-101 merged
+> **Last reviewed:** 2026-11-18 · **Current focus:** Day 1, Lesson 5 request/response objects
 
 ## Progress dashboard
 
 | Metric | Completed | Progress |
 |---|---:|---:|
-| **All lessons** | **3 / 42** | **7.1%** |
-| **Day 1 lessons** | **3 / 6** | **50.0%** |
+| **All lessons** | **4 / 42** | **9.5%** |
+| **Day 1 lessons** | **4 / 6** | **66.7%** |
 | **Practical tickets** | **1 / 7** | **14.3%** |
 | **Days fully completed** | **0 / 7** | **0%** |
 
@@ -17,7 +17,7 @@
 
 | Day | Focus | Lessons complete | Percentage | Status |
 |---|---|---:|---:|---|
-| Day 1 | Backend architecture | 3/6 | 50.0% | 🔄 In progress |
+| Day 1 | Backend architecture | 4/6 | 66.7% | 🔄 In progress |
 | Day 2 | Node.js and REST API development | 0/6 | 0% | ⬜ Not started |
 | Day 3 | PostgreSQL and SQL | 0/6 | 0% | ⬜ Not started |
 | Day 4 | Logging and debugging | 0/6 | 0% | ⬜ Not started |
@@ -39,14 +39,14 @@
 - [x] Verify assigned case approval still succeeds
 - [ ] Mark Day 1 lessons complete after remaining middleware/debugging exercises
 
-**Next teaching step:** Walk through Express middleware and the request lifecycle (L4), then `req.params`, `req.body`, `res`, `next` (L5) and VS Code debugging (L6). Start the next code ticket only after creating a feature branch and reviewing planned changes.
+**Next teaching step:** Day 1 L5: practice `req.params`, `req.query`, `req.body`, `res`, and `next` using CaseFlow; then L6 VS Code debugging. Start the next code ticket only after creating a feature branch and reviewing planned changes.
 
 ## Day 1 — Backend architecture
 
 - [x] **L1:** Vue → Node request flow — Complete; Understand frontend Axios → Express → database → response
 - [x] **L2:** Controller → Service → Repository — Complete; Explain responsibility of each layer
 - [x] **L3:** Modify an existing PATCH API — Completed; BE-101 implemented, manual 200/400/404/409 scenarios and database non-change verified (user-reported), PR #1 reviewed and merged
-- [ ] **L4:** Express middleware and request lifecycle — In progress; server.js and caseRoutes.js introduced; controller and middleware walkthrough remain
+- [x] **L4:** Express middleware and request lifecycle — Complete; understood app.use ordering, express.json, next() vs next(error), errorHandler, and observed Postman HTTP 404 plus matching backend log for PATCH /api/cases/999/status
 - [ ] **L5:** req.params, req.query, req.body, res, next — Not started; Route parameter example introduced, but detailed walkthrough remains
 - [ ] **L6:** Run app, trace API and debug in VS Code — Not started; User reports app running; endpoints and debugging not yet independently verified
 
@@ -121,6 +121,8 @@
 - **2026-11-11:** Installed and verified development tools (user-confirmed). Starter application uploaded to GitHub; user reports opening/running it locally. Concepts covered: HTTP routing, `server.js`, `caseRoutes.js`, basic URL parameters, controller/service/repository responsibilities. API behavior and actual BE-101 fix still to verify.
 
 - **2026-11-17:** Confirmed BE-101 PR #1 merged into main (merge commit `ec58917` on Nov 14). Verified service validation in main and improved 409 message. User reported confirming 200/400/404/409 and unchanged DB state on rejection, plus zero vulnerabilities in backend and frontend npm audits. Manual GitHub diff review did not show obvious secrets; this was not a complete automated historical scan. L3 and BE-101 marked complete. Next: remaining Day 1 lessons L4–L6.
+
+- **2026-11-18:** L4 completed: user confirmed PATCH `/api/cases/999/status` returned HTTP 404 in Postman and `[ERROR]` logged in backend terminal. Concepts covered: middleware order, `express.json`, `next()`, `next(error)`, centralized error handler. No application code change or PR required.
 
 ## Updating progress
 
