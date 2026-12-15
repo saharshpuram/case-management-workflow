@@ -1,13 +1,13 @@
 # CaseFlow — Full-Stack Learning Progress
 
-> **Last reviewed:** 2026-11-18 · **Current focus:** Day 1, Lesson 5 request/response objects
+> **Last reviewed:** 2026-12-15 · **Current focus:** Day 1, Lesson 6 VS Code debugging
 
 ## Progress dashboard
 
 | Metric | Completed | Progress |
 |---|---:|---:|
-| **All lessons** | **4 / 42** | **9.5%** |
-| **Day 1 lessons** | **4 / 6** | **66.7%** |
+| **All lessons** | **5 / 42** | **11.9%** |
+| **Day 1 lessons** | **5 / 6** | **83.3%** |
 | **Practical tickets** | **1 / 7** | **14.3%** |
 | **Days fully completed** | **0 / 7** | **0%** |
 
@@ -17,7 +17,7 @@
 
 | Day | Focus | Lessons complete | Percentage | Status |
 |---|---|---:|---:|---|
-| Day 1 | Backend architecture | 4/6 | 66.7% | 🔄 In progress |
+| Day 1 | Backend architecture | 5/6 | 83.3% | 🔄 In progress |
 | Day 2 | Node.js and REST API development | 0/6 | 0% | ⬜ Not started |
 | Day 3 | PostgreSQL and SQL | 0/6 | 0% | ⬜ Not started |
 | Day 4 | Logging and debugging | 0/6 | 0% | ⬜ Not started |
@@ -31,15 +31,15 @@
 - [x] Explain controller/service/repository responsibilities
 - [x] Read `server.js` and identify the route mount
 - [x] Read `caseRoutes.js` and explain `/:id`
-- [ ] Complete route-parameter exercise and inspect `caseController.js`
+- [x] Complete route-parameter exercise and inspect `caseController.js`
 - [ ] Follow controller → service → repository for GET case 105
-- [ ] Inspect request and response in browser or Postman
+- [x] Inspect request and response in browser or Postman (GET missing case returned HTTP 404)
 - [x] Reproduce BE-101: approval succeeds for unassigned case 106
 - [x] Fix validation in service and return HTTP 409
 - [x] Verify assigned case approval still succeeds
 - [ ] Mark Day 1 lessons complete after remaining middleware/debugging exercises
 
-**Next teaching step:** Day 1 L5: practice `req.params`, `req.query`, `req.body`, `res`, and `next` using CaseFlow; then L6 VS Code debugging. Start the next code ticket only after creating a feature branch and reviewing planned changes.
+**Next teaching step:** Day 1 L6: launch CaseFlow backend under VS Code debugger, pause at a controller breakpoint, and inspect req.params. No source-code changes required. Start any subsequent code ticket on a feature branch with review and security checks.
 
 ## Day 1 — Backend architecture
 
@@ -47,7 +47,7 @@
 - [x] **L2:** Controller → Service → Repository — Complete; Explain responsibility of each layer
 - [x] **L3:** Modify an existing PATCH API — Completed; BE-101 implemented, manual 200/400/404/409 scenarios and database non-change verified (user-reported), PR #1 reviewed and merged
 - [x] **L4:** Express middleware and request lifecycle — Complete; understood app.use ordering, express.json, next() vs next(error), errorHandler, and observed Postman HTTP 404 plus matching backend log for PATCH /api/cases/999/status
-- [ ] **L5:** req.params, req.query, req.body, res, next — Not started; Route parameter example introduced, but detailed walkthrough remains
+- [x] **L5:** req.params, req.query, req.body, res, next — Complete; answered exercises on path/query/body data, response status, early return; user confirmed GET `/api/cases/999` returned HTTP 404 with `Case not found`.
 - [ ] **L6:** Run app, trace API and debug in VS Code — Not started; User reports app running; endpoints and debugging not yet independently verified
 
 ## Day 2 — Node.js and REST APIs
@@ -123,6 +123,8 @@
 - **2026-11-17:** Confirmed BE-101 PR #1 merged into main (merge commit `ec58917` on Nov 14). Verified service validation in main and improved 409 message. User reported confirming 200/400/404/409 and unchanged DB state on rejection, plus zero vulnerabilities in backend and frontend npm audits. Manual GitHub diff review did not show obvious secrets; this was not a complete automated historical scan. L3 and BE-101 marked complete. Next: remaining Day 1 lessons L4–L6.
 
 - **2026-11-18:** L4 completed: user confirmed PATCH `/api/cases/999/status` returned HTTP 404 in Postman and `[ERROR]` logged in backend terminal. Concepts covered: middleware order, `express.json`, `next()`, `next(error)`, centralized error handler. No application code change or PR required.
+
+- **2026-12-15:** L5 completed: user confirmed GET `/api/cases/999` returned HTTP 404 with `Case not found`, after studying `req.params`, `req.query`, `req.body`, `res.status`, `res.json`, `return` and `next`. Begin L6 debugging in VS Code; no application source edit required.
 
 ## Updating progress
 
