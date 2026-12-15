@@ -1,15 +1,15 @@
 # CaseFlow — Full-Stack Learning Progress
 
-> **Last reviewed:** 2026-12-15 · **Current focus:** Day 1, Lesson 6 VS Code debugging
+> **Last reviewed:** 2026-12-15 · **Current focus:** Day 2, Lesson 7 Node.js runtime and event loop
 
 ## Progress dashboard
 
 | Metric | Completed | Progress |
 |---|---:|---:|
-| **All lessons** | **5 / 42** | **11.9%** |
-| **Day 1 lessons** | **5 / 6** | **83.3%** |
+| **All lessons** | **6 / 42** | **14.3%** |
+| **Day 1 lessons** | **6 / 6** | **100.0%** |
 | **Practical tickets** | **1 / 7** | **14.3%** |
-| **Days fully completed** | **0 / 7** | **0%** |
+| **Days fully completed** | **1 / 7** | **14.3%** |
 
 **Status key:** ✅ Complete · 🔄 In progress · ⬜ Not started. A lesson is marked complete only after its main explanation and expected exercise/practical check are finished. Concept introductions alone do not count as full completion.
 
@@ -17,7 +17,7 @@
 
 | Day | Focus | Lessons complete | Percentage | Status |
 |---|---|---:|---:|---|
-| Day 1 | Backend architecture | 5/6 | 83.3% | 🔄 In progress |
+| Day 1 | Backend architecture | 6/6 | 100.0% | ✅ Complete |
 | Day 2 | Node.js and REST API development | 0/6 | 0% | ⬜ Not started |
 | Day 3 | PostgreSQL and SQL | 0/6 | 0% | ⬜ Not started |
 | Day 4 | Logging and debugging | 0/6 | 0% | ⬜ Not started |
@@ -32,14 +32,14 @@
 - [x] Read `server.js` and identify the route mount
 - [x] Read `caseRoutes.js` and explain `/:id`
 - [x] Complete route-parameter exercise and inspect `caseController.js`
-- [ ] Follow controller → service → repository for GET case 105
+- [x] Follow controller → service → repository for GET case 105
 - [x] Inspect request and response in browser or Postman (GET missing case returned HTTP 404)
 - [x] Reproduce BE-101: approval succeeds for unassigned case 106
 - [x] Fix validation in service and return HTTP 409
 - [x] Verify assigned case approval still succeeds
-- [ ] Mark Day 1 lessons complete after remaining middleware/debugging exercises
+- [x] Mark Day 1 lessons complete after remaining middleware/debugging exercises
 
-**Next teaching step:** Day 1 L6: launch CaseFlow backend under VS Code debugger, pause at a controller breakpoint, and inspect req.params. No source-code changes required. Start any subsequent code ticket on a feature branch with review and security checks.
+**Next teaching step:** Day 2 L7: Node runtime, event loop, nonblocking I/O. Before any subsequent application code change, create a feature branch and perform security/code review before PR merge.
 
 ## Day 1 — Backend architecture
 
@@ -48,7 +48,7 @@
 - [x] **L3:** Modify an existing PATCH API — Completed; BE-101 implemented, manual 200/400/404/409 scenarios and database non-change verified (user-reported), PR #1 reviewed and merged
 - [x] **L4:** Express middleware and request lifecycle — Complete; understood app.use ordering, express.json, next() vs next(error), errorHandler, and observed Postman HTTP 404 plus matching backend log for PATCH /api/cases/999/status
 - [x] **L5:** req.params, req.query, req.body, res, next — Complete; answered exercises on path/query/body data, response status, early return; user confirmed GET `/api/cases/999` returned HTTP 404 with `Case not found`.
-- [ ] **L6:** Run app, trace API and debug in VS Code — Not started; User reports app running; endpoints and debugging not yet independently verified
+- [x] **L6:** Run app, trace API and debug in VS Code — Completed; configured `.vscode/launch.json` and backend environment, restored PostgreSQL Docker service, paused at controller breakpoint, used F11 and F10, and inspected repository query result.rows (user-confirmed)
 
 ## Day 2 — Node.js and REST APIs
 
@@ -125,6 +125,8 @@
 - **2026-11-18:** L4 completed: user confirmed PATCH `/api/cases/999/status` returned HTTP 404 in Postman and `[ERROR]` logged in backend terminal. Concepts covered: middleware order, `express.json`, `next()`, `next(error)`, centralized error handler. No application code change or PR required.
 
 - **2026-12-15:** L5 completed: user confirmed GET `/api/cases/999` returned HTTP 404 with `Case not found`, after studying `req.params`, `req.query`, `req.body`, `res.status`, `res.json`, `return` and `next`. Begin L6 debugging in VS Code; no application source edit required.
+
+- **2026-12-15:** L6 and Day 1 completed: user confirmed debugger breakpoint at `GET /api/cases/105`, traced controller → service → repository with F11, executed SQL query using F10, inspected `result.rows`. Resolved debugger working-directory / DATABASE_URL port mismatch and restarted PostgreSQL container with Docker Compose. All six Day 1 lessons now complete; Day 2 L7 is next.
 
 ## Updating progress
 
